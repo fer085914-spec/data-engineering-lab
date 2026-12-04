@@ -153,7 +153,7 @@ def cargar_ventas_problemas (df_problemas, conexion, archivo_origen, hash_archiv
 	        VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
             ON CONFLICT (hash_archivo, source_row_number)
             DO NOTHING
-          """
+        """
     registros_insertados = 0
     with conexion.cursor() as cursor:
         for fila in df_problemas.itertuples(index=False):
